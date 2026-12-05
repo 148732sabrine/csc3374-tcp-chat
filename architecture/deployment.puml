@@ -1,0 +1,28 @@
+@startuml
+!pragma layout smetana
+title TCP group chat — deployment
+left to right direction
+node "Client computer A" {
+ node "Java 21+ JVM" as j1 {
+ artifact "TCPClient.jar" as c1
+ }
+}
+node "Client computer B" {
+ node "Java 21+ JVM" as j2 {
+ artifact "TCPClient.jar" as c2
+ }
+}
+node "Server computer" {
+ node "Java 21+ JVM" as j3 {
+ artifact "TCPServer.jar" as s
+ }
+ artifact "chat.properties" as settings
+ s ..> settings : reads bind address and port
+}
+c1 -- s : TCP/IP, port 3000 by default
+c2 -- s : TCP/IP, port 3000 by default
+note bottom of c2
+Each client reads its own chat.properties.
+Host and port arguments override local values.
+end note
+@enduml

@@ -1,0 +1,65 @@
+@startuml
+!pragma layout smetana
+title TCP group chat — class diagram
+skinparam classAttributeIconSize 0
+hide empty members
+package "Server application" {
+ class "TCPServer" as SL {
+  +main(args)
+ }
+ class "ServerView" as SV {
+  +start(stage)
+ +stop()
+ }
+ class "ChatServer" as S {
+  users : Map<String, Peer>
+ -listener : ServerSocket
+ +start(endpoint)
+ -serve(socket)
+ -register(requested, peer)
+ -remove(name)
+ +close()
+ }
+ interface "ChatServer.Events" as E {
+  +log(text)
+ +users(names)
+ }
+ class "ServerView callback" as Callback <<anonymous>>
+ class "ChatServer.Peer" as P <<record>> {
+  socket : Socket
+ +send(line)
+ }
+ class "Endpoint" as SE <<record>>
+ SL ..> SV : launches
+ SV --> S : starts
+ SV ..> Callback : creates
+ Callback ..|> E
+ S --> E : reports updates
+ S "1" *-- "0..*" P : registered peers
+ SV ..> SE : loads
+ S ..> SE : binds
+}
+package "Client application" {
+ class "TCPClient" as CL {
+  +main(args)
+ }
+ class "ClientView" as CV {
+  +start(stage)
+ -showChat(name, readOnly)
+ -submit()
+ +stop()
+ }
+ class "ChatClient" as C {
+  socket : Socket
+ +connect(endpoint, name)
+ +receive(display)
+ +send(line)
+ +close()
+ }
+ class "Endpoint" as CE <<record>>
+ CL ..> CV : launches
+ CV --> C : connects and sends
+ CV ..> CE : loads
+ C ..> CE : connects
+}
+@enduml
