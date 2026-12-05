@@ -1,0 +1,3 @@
+.root { -fx-font-family: "Segoe UI", sans-serif; -fx-font-size: 14px; -fx-background-color: #f3f6f8; -fx-padding: 16; -fx-hgap: 10; -fx-vgap: 10; }
+.button { -fx-background-color: #185960; -fx-text-fill: white; -fx-padding: 7 14; }
+.title { -fx-font-size: 19px; -fx-font-weight: bold; }
